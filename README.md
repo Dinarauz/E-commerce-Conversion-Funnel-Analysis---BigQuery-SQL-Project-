@@ -1,5 +1,6 @@
 # E-commerce Conversion Funnel Analysis for Google Merchandise Store using BigQuery SQL
 <img width="1920" height="1080" alt="Google Analytics Funnel Analysis" src="https://github.com/user-attachments/assets/9a08c145-d81f-4ebc-8f58-fd9ef25f3754" />
+**Tools:** BigQuery SQL, Power BI, Data Studio (previously Looker Studio)
 
 In this project I analyzed BigQuery SQL to see how customers move through an online store's purchase process from browsing to buying. The goal was to understand where and why users were dropping off. In December 2026, I have realized that there was a few mistakes with my previous version so I've decided to update this project as of 12/2026. Please see updated version below:
 
