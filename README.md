@@ -22,16 +22,21 @@ The Google Merchandise Store (like most e-commerce sites) was losing potential c
 1. **
 2. **Simplify checkout process**
 
-## The Numbers (New 2026 version):
+## The numbers (New 2026 version):
 1. **Total Sessions:** 901,097
 2. **Unique Visitors:** 712,272
 3. **Transactions:** 12,070 
-5. **Total Revenue:** $1.531,766
-6. **AOV:** 126.91
+4. **Revenue:** $1.531,766
+5. **AOV:** 126.91
 8. **Conversion Rate:** 1.28%
-9. **Lost Revenue:** 
+9. **Cart abandonment:** 76.9%
 
 ## Funnel Analysis Overview (New 2026 version):
+All Visitors        → 712,272 (100%)   ← Everyone who visited
+Product Views       → 98,941 (13.9%)   ← Looked at a product
+Add to Cart         → 35,859 (5.0%)    ← Added something to cart
+Begin Checkout      → 14,978 (2.1%)    ← Started checkout
+Complete Purchase   → 8,538 (1.2%)     ← Actually bought
 
 ## Device Breakdown (New 2026 version):
 • **Desktop**: 1.58% conversion rate, 662,737 sessions.
@@ -51,7 +56,6 @@ The Google Merchandise Store (like most e-commerce sites) was losing potential c
 5. Customers from worldwide shop, with US dominating followed by Venezuela and Canada.
 6. Direct traffic converts the best 2.76% conversion rate and makes the most revenue $1.3M and least one being outlooklive.com with total revenue $32.99
 7. Total revenue $1.77M meanwhile total lost revenue $7.33M
-
 
 ## Business Recommendations
 1. **Need to fix mobile experience immediately**
