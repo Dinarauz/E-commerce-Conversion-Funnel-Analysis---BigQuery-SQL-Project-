@@ -1,7 +1,7 @@
 # E-commerce Conversion Funnel Analysis for Google Merchandise Store using BigQuery SQL
 <img width="1920" height="1080" alt="Google Analytics Funnel Analysis" src="https://github.com/user-attachments/assets/9a08c145-d81f-4ebc-8f58-fd9ef25f3754" />
 
-In this project I analyzed BigQuery SQL to see how customers move through an online store's purchase process from browsing to buying. The goal was to understand where and why users were dropping off.
+In this project I analyzed BigQuery SQL to see how customers move through an online store's purchase process from browsing to buying. The goal was to understand where and why users were dropping off. In December 2026, I have realized that there was a few mistakes with my previous version so I've decided to update this project as of 12/2026. Please see updated version below:
 
 ## Business Problem:
 The Google Merchandise Store (like most e-commerce sites) was losing potential customers somewhere between landing on the site and completing a purchase. They needed to understand: 
@@ -15,6 +15,33 @@ The Google Merchandise Store (like most e-commerce sites) was losing potential c
 6. What are top traffic sources?
 
 **What I'm solving:** Identifying the specific drop-off points in the conversion funnel and quantifying the revenue impact of fixing them.
+
+## Key Insights (New 2026 version):
+
+## Business Recommendations (New 2026 version):
+1. **
+2. **Simplify checkout process**
+
+## The Numbers (New 2026 version):
+1. **Total Sessions:** 901,097
+2. **Unique Visitors:** 712,272
+3. **Transactions:** 12,070 
+5. **Total Revenue:** $1.531,766
+6. **AOV:** 126.91
+8. **Conversion Rate:** 1.28%
+9. **Lost Revenue:** 
+
+## Funnel Analysis Overview (New 2026 version):
+
+## Device Breakdown (New 2026 version):
+• **Desktop**: 1.58% conversion rate, 662,737 sessions.
+• **Tablet**: 0.55% conversion rate, 30,360 sessions.
+• **Mobile**: 0.41% conversion rate, 208,000 sessions.
+
+## Summary (New 2026 version):
+
+## Datastudio Dashboard:**
+
 
 ## Key Insights:
 1. Massive drop-off at product view - 86.11% of visitors never even look at a product page
