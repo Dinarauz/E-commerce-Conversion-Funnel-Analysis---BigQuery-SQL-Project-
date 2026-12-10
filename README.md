@@ -62,8 +62,9 @@ Revenue in micros: GA stores money × 1,000,000, so everything gets divided by 1
 The flag trick: MAX(IF(action = '3', 1, 0)) turns hundreds of hits into one clean yes/no per session
 
 ## Datastudio Dashboard:**
-[Google_Data_Analytics_Database-2.pdf](https://github.com/user-attachments/files/36180170/Google_Data_Analytics_Database-2.pdf)
+**Link:** https://datastudio.google.com/reporting/5a2cc753-b6c9-4f0d-a8a3-8293eee07f28
 
+**Download Dashboard:** [Google_Data_Analytics_Database-2.pdf](https://github.com/user-attachments/files/36180170/Google_Data_Analytics_Database-2.pdf)
 
 # OLD VERSION:**
 ## Key Insights:
