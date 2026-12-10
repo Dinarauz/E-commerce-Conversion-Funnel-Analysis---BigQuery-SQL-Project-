@@ -1,65 +1,67 @@
 # E-commerce Conversion Funnel Analysis for Google Merchandise Store using BigQuery SQL
 <img width="1920" height="1080" alt="Google Analytics Funnel Analysis" src="https://github.com/user-attachments/assets/9a08c145-d81f-4ebc-8f58-fd9ef25f3754" />
 
-**Tools:** BigQuery SQL, Power BI, Data Studio (previously Looker Studio)
+**Tools:** BigQuery SQL, Power BI, Data Studio (formerly Looker Studio)
 
-In this project I analyzed 900K+ sessions using BigQuery SQL for a full year of Google Merchandise Store data (Aug 2016 - Jul 2017) to see how customers move through an online store's purchase process from browsing to buying. The goal was to understand where and why users were dropping off. In December 2026, I have realized that my previous funnel counted each stage on its own, for example people who skipped steps made later stages look biggger. So I've decided to update this funnel so it's strict count as of 12/2026 . As well as previously I subtracted cart abandonment from all purchasers, new version only counts cart users who never bought. Also, some columns in my previous version labeled in millions when in actuallily it was in dollars. Please see updated version below:
+In this project I analyzed 900K+ sessions using BigQuery SQL for a full year of Google Merchandise Store data (Aug 2016 – Jul 2017) to see how customers move through an online store's purchase process, from browsing to buying. The goal was to understand where and why users were dropping off.
 
-## Business Problem:
-The Google Merchandise Store (like most e-commerce sites) was losing potential customers somewhere between landing on the site and completing a purchase. They needed to understand: 
+**December 2026 update:** When I came back to this project, I realized my previous funnel counted each stage on its own, so people who skipped steps made later stages look bigger. I updated it to a strict funnel, where a visitor only counts at a stage if they went through every step before it. Previously I also subtracted all purchasers from cart users, including people who never added to cart; the new version only counts cart users who never bought. And some columns in my previous version were labeled in millions when they were actually in dollars. Please see the updated version below.
 
-## Questions I wanted to answer:
+## Business Problem
+The Google Merchandise Store (like most e-commerce sites) was losing potential customers somewhere between landing on the site and completing a purchase. They needed to understand:
+
 1. Where exactly are we losing customers in the purchase journey?
 2. How many visitors actually end up buying something?
 3. Does mobile vs desktop make a difference?
-4. How bad is the cart abondonment problem ?
-5. Which countries makes the most profit?
-6. What are top traffic sources?
+4. How bad is the cart abandonment problem?
+5. Which countries bring in the most revenue?
+6. What are the top traffic sources?
 
 **What I'm solving:** Identifying the specific drop-off points in the conversion funnel and quantifying the revenue impact of fixing them.
 
-## Key Insights (New 2026 version):
+## Key Insights (2026 version)
 1. Almost a quarter of visits come from phones, but phones bring in only 3% of revenue. Desktop converts at 1.58%, mobile at 0.41%.
-2. I thought the majority of people would drop at the checkout however I was wrong the biggest drop we see is product page 613,000 people lost in product page.
-3. Another leak is cart, from people who add to the cart 77% never buy. With further analysis I've found that cheap items under $10 converts 33% of the time, items over 60% only 17%. So that shows that people are interested on expensive things, however something at checkout losing them either shipping cost, tax or competitve pricing.
-4. I've looked at where good customers are coming from and paid search, affiliates, social media helping we see that referral customers who come back on their own converts at 7.45%, and they bring $610K. Meanwhile, YouTube sent 212,000 visits and produced $314. So it shows that traffic and sales are not the same thing.
-5. US converts at 3% and brings in 94% of revenue, while India and the UK send lots of traffic that almost never buys. That points to shipping, pricing or currency barriers.
+2. I thought most people would drop at checkout, but I was wrong. The biggest drop happens before the product page: 613,331 visitors (86%) never open a single product.
+3. Another leak is the cart: 77% of people who add to cart never buy. Digging further, I found that items under $10 convert 33% of the time, while items over $60 convert only 17%. So people are interested in the expensive items, but something at checkout is losing them: likely shipping cost, tax or competitive pricing.
+4. Looking at where good customers come from, referral customers who come back on their own convert at 7.45% and bring in $610K. Meanwhile, YouTube sent 212,000 visits and produced $314. So traffic and sales are not the same thing.
+5. The US converts at 3% and brings in 94% of revenue, while India and the UK send lots of traffic that almost never buys. That points to shipping, pricing or currency barriers.
 
-## Business Recommendations (New 2026 version):
-1. **We need to fix product discovery** because that's where most people are leaving.
-2. **We need to win customers back carts** such as with reminder emails, and discount shipping costs. Because even 10% of abandoned carts is worth about $387K a year.
-3. **We need to fix mobile experience** We can focus on site speed, simplified navigation, and responsive checkout.
-4. **Competitive pricing** we are losing customers at checkout too so that means either shipping cost, tax or competitive pricing needs to be reviewed. US makes the majority of the revenue however, India, UK, and Canada bring viewers too however they're not purchasing so that should tell us that we have shipping cost issue as well as currency barriers.
+## Business Recommendations (2026 version)
+1. **Fix product discovery**, because that's where most people are leaving.
+2. **Win back abandoned carts** with reminder emails and discounted shipping. Winning back even 10% of abandoned carts is worth about $387K a year.
+3. **Fix the mobile experience** by focusing on site speed, simplified navigation and a responsive checkout.
+4. **Review pricing and shipping.** We're losing customers at checkout, which points to shipping cost, tax or competitive pricing. The US brings in most of the revenue, while India and the UK send lots of visitors who don't buy, which suggests shipping costs or currency barriers worth testing.
 
-## The numbers (New 2026 version):
+## The Numbers (2026 version)
 1. **Total Sessions:** 901,097
 2. **Unique Visitors:** 712,272
-3. **Transactions:** 12,070 
-4. **Revenue:** $1.531,766
-5. **AOV:** 126.91
-8. **Conversion Rate:** 1.28%
-9. **Cart abandonment:** 76.9%
+3. **Transactions:** 12,070
+4. **Revenue:** $1,531,766
+5. **AOV:** $126.91
+6. **Conversion Rate:** 1.28% of sessions
+7. **Cart Abandonment:** 76.9%
 
-## Funnel Analysis Overview (New 2026 version):
+## Funnel Analysis Overview (2026 version, strict count)
 All Visitors        → 712,272 (100%)   ← Everyone who visited
 Product Views       → 98,941 (13.9%)   ← Looked at a product
 Add to Cart         → 35,859 (5.0%)    ← Added something to cart
 Begin Checkout      → 14,978 (2.1%)    ← Started checkout
 Complete Purchase   → 8,538 (1.2%)     ← Actually bought
 
-## Device Breakdown (New 2026 version):
-• **Desktop**: 1.58% conversion rate, 662,737 sessions.
-• **Tablet**: 0.55% conversion rate, 30,360 sessions.
-• **Mobile**: 0.41% conversion rate, 208,000 sessions.
+## Device Breakdown (2026 version)
+- **Desktop:** 1.58% conversion rate, 662,737 sessions
+- **Tablet:** 0.55% conversion rate, 30,360 sessions
+- **Mobile:** 0.41% conversion rate, 208,000 sessions
 
-## Summary (New 2026 version):
+## Summary (2026 version)
+The Google Merchandise Store got 900,000 visits in a year and made $1.5 million, but there's a huge leak before the product page, and most people who add to cart never buy. Mobile is also underperforming. Fixing these is the biggest opportunity for growth.
 
-## New SQL Things I Learned:**
-Nested data: had to UNNEST arrays (lists of things stored in one row)
-STRUCT fields: like folders within folders (device.browser instead of just browser)
-Wildcard tables: query a whole year of daily tables at once with ga_sessions_* and _TABLE_SUFFIX
-Revenue in micros: GA stores money × 1,000,000, so everything gets divided by 1e6
-The flag trick: MAX(IF(action = '3', 1, 0)) turns hundreds of hits into one clean yes/no per session
+## New SQL Things I Learned
+- **Nested data:** had to UNNEST arrays (lists of things stored in one row)
+- **STRUCT fields:** like folders within folders (`device.browser` instead of just `browser`)
+- **Wildcard tables:** query a whole year of daily tables at once with `ga_sessions_*` and `_TABLE_SUFFIX`
+- **Revenue in micros:** GA stores money × 1,000,000, so everything gets divided by 1e6
+- **The flag trick:** `MAX(IF(action = '3', 1, 0))` turns hundreds of hits into one clean yes/no per session
 
 ## Datastudio Dashboard:**
 **Link:** https://datastudio.google.com/reporting/5a2cc753-b6c9-4f0d-a8a3-8293eee07f28
