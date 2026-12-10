@@ -3,7 +3,7 @@
 
 **Tools:** BigQuery SQL, Power BI, Data Studio (previously Looker Studio)
 
-In this project I analyzed BigQuery SQL to see how customers move through an online store's purchase process from browsing to buying. The goal was to understand where and why users were dropping off. In December 2026, I have realized that there was a few mistakes with my previous version so I've decided to update this project as of 12/2026. Please see updated version below:
+In this project I analyzed 900K+ sessions using BigQuery SQL for a full year of Google Merchandise Store data (Aug 2016 - Jul 2017) to see how customers move through an online store's purchase process from browsing to buying. The goal was to understand where and why users were dropping off. In December 2026, I have realized that my previous funnel counted each stage on its own, for example people who skipped steps made later stages look biggger. So I've decided to update this funnel so it's strict count as of 12/2026 . As well as previously I subtracted cart abandonment from all purchasers, new version only counts cart users who never bought. Also, some columns in my previous version labeled in millions when in actuallily it was in dollars. Please see updated version below:
 
 ## Business Problem:
 The Google Merchandise Store (like most e-commerce sites) was losing potential customers somewhere between landing on the site and completing a purchase. They needed to understand: 
@@ -19,10 +19,17 @@ The Google Merchandise Store (like most e-commerce sites) was losing potential c
 **What I'm solving:** Identifying the specific drop-off points in the conversion funnel and quantifying the revenue impact of fixing them.
 
 ## Key Insights (New 2026 version):
+1. Almost a quarter of visits come from phones, but phones bring in only 3% of revenue. Desktop converts at 1.58%, mobile at 0.41%.
+2. I thought the majority of people would drop at the checkout however I was wrong the biggest drop we see is product page 613,000 people lost in product page.
+3. Another leak is cart, from people who add to the cart 77% never buy. With further analysis I've found that cheap items under $10 converts 33% of the time, items over 60% only 17%. So that shows that people are interested on expensive things, however something at checkout losing them either shipping cost, tax or competitve pricing.
+4. I've looked at where good customers are coming from and paid search, affiliates, social media helping we see that referral customers who come back on their own converts at 7.45%, and they bring $610K. Meanwhile, YouTube sent 212,000 visits and produced $314. So it shows that traffic and sales are not the same thing.
+5. US converts at 3% and brings in 94% of revenue, while India and the UK send lots of traffic that almost never buys. That points to shipping, pricing or currency barriers.
 
 ## Business Recommendations (New 2026 version):
-1. **
-2. **Simplify checkout process**
+1. **We need to fix product discovery** because that's where most people are leaving.
+2. **We need to win customers back carts** such as with reminder emails, and discount shipping costs. Because even 10% of abandoned carts is worth about $387K a year.
+3. **We need to fix mobile experience** We can focus on site speed, simplified navigation, and responsive checkout.
+4. **Competitive pricing** we are losing customers at checkout too so that means either shipping cost, tax or competitive pricing needs to be reviewed. US makes the majority of the revenue however, India, UK, and Canada bring viewers too however they're not purchasing so that should tell us that we have shipping cost issue as well as currency barriers.
 
 ## The numbers (New 2026 version):
 1. **Total Sessions:** 901,097
@@ -47,9 +54,18 @@ Complete Purchase   → 8,538 (1.2%)     ← Actually bought
 
 ## Summary (New 2026 version):
 
+## New SQL Things I Learned:**
+Nested data: had to UNNEST arrays (lists of things stored in one row)
+STRUCT fields: like folders within folders (device.browser instead of just browser)
+Wildcard tables: query a whole year of daily tables at once with ga_sessions_* and _TABLE_SUFFIX
+Revenue in micros: GA stores money × 1,000,000, so everything gets divided by 1e6
+The flag trick: MAX(IF(action = '3', 1, 0)) turns hundreds of hits into one clean yes/no per session
+
 ## Datastudio Dashboard:**
+[Google_Data_Analytics_Database-2.pdf](https://github.com/user-attachments/files/36180170/Google_Data_Analytics_Database-2.pdf)
 
 
+# OLD VERSION:**
 ## Key Insights:
 1. Massive drop-off at product view - 86.11% of visitors never even look at a product page
 2. Checkout is the killer - We lose 54% of users between cart and starting checkout
